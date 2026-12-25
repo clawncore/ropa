@@ -1,2 +1,6 @@
 public/__cursor/assets/
 .DS_Store
+.env*.local
+!.env.example
+.next/
+node_modules/

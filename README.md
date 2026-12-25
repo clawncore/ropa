@@ -1,15 +1,29 @@
 # Three years, Ropa
 
-A phone page for a friendship anniversary. It opens with a word, then shows the kept photographs, chat pictures, call videos, and the song.
+Next.js version of the anniversary page, ready for local development and Vercel.
 
-## Run
+## Local setup
 
-Set the page word in the environment, then start the server:
+1. Install Node.js 18.17 or newer.
+2. Copy `.env.example` to `.env.local`.
+3. Set `PAGE_WORD` to the private word that opens the page.
+4. Run:
 
+```powershell
+npm install
+npm run dev
 ```
-PAGE_WORD=your-word node server.js
-```
 
-`PAGE_WORD` must be set in the environment. Do not put the word in the page or in a committed file.
+Open `http://localhost:3000`.
 
-The server listens on port 4173, or on `PORT` when that is set.
+## Environment variables
+
+- `PAGE_WORD`: required server-only gate word.
+- Do not prefix it with `NEXT_PUBLIC_`; that would expose it to browsers.
+- `.env.local` is ignored by Git.
+
+## Vercel
+
+Import the repository in Vercel, then add `PAGE_WORD` under **Project Settings > Environment Variables**. Redeploy after changing it.
+
+Vercel will use `npm run build` automatically. The expected Next.js output is supported without additional configuration.
