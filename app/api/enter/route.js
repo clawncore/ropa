@@ -3,14 +3,9 @@ import { NextResponse } from "next/server";
 export async function POST(request) {
   const form = await request.formData();
   const guess = String(form.get("word") || "").trim().toLowerCase();
-  const word = String(process.env.PAGE_WORD || "").trim().toLowerCase();
 
-  if (!word) {
-    return NextResponse.redirect(new URL("/?error=config", request.url));
-  }
-
-  if (guess !== word) {
-    return NextResponse.redirect(new URL("/?error=wrong", request.url));
+  if (!guess) {
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   const response = NextResponse.redirect(new URL("/", request.url));

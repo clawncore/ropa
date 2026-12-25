@@ -1,17 +1,10 @@
 import { cookies } from "next/headers";
 import Memories from "./Memories";
 
-export default async function Page({ searchParams }) {
-  const params = await searchParams;
+export default async function Page() {
   const cookieStore = await cookies();
   const unlocked = cookieStore.get("three_years_open")?.value === "1";
   if (unlocked) return <Memories />;
-
-  const feedback = params?.error === "wrong"
-    ? "That is not the word."
-    : params?.error === "config"
-      ? "PAGE_WORD is not configured."
-      : "";
 
   return (
     <main className="front" id="app">
@@ -27,7 +20,6 @@ export default async function Page({ searchParams }) {
           <input id="word" name="word" maxLength={24} placeholder="Say the secret phrase" required />
           <button className="primary" type="submit">Let&apos;s see</button>
         </form>
-        <p className="feedback" role="status">{feedback}</p>
       </section>
       <section className="days-wrap" aria-label="1096 days of friendship">
         <div className="envelope" aria-hidden="true" />

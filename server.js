@@ -8,7 +8,6 @@ const PUBLIC = path.join(ROOT, "public");
 const PRIVATE = path.join(ROOT, "private");
 const MEDIA = path.join(PRIVATE, "media");
 const COOKIE = "three_years_open";
-const WORD = String(process.env.PAGE_WORD || "").trim().toLowerCase();
 const sessions = new Map();
 const guesses = new Map();
 const MAX_WRONG = 3;
@@ -255,14 +254,6 @@ function readBody(req) {
   });
 }
 
-function wordMatches(guess) {
-  const givenText = String(guess || "").trim().toLowerCase();
-  if (!WORD || !givenText) return false;
-  const given = Buffer.from(givenText);
-  const expected = Buffer.from(WORD);
-  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
-}
-
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
   const pathname = url.pathname;
@@ -281,33 +272,20 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const word = new URLSearchParams(body).get("word") || "";
-    if (!WORD || !String(word).trim()) {
-      noteWrong(req);
-      res.writeHead(303, { Location: locked(req) ? "/?wait=1" : "/?no=0", "Cache-Control": "no-store" });
+    if (!String(word).trim()) {
+      res.writeHead(303, { Location: "/?no=0", "Cache-Control": "no-store" });
       res.end();
       return;
     }
-    if (wordMatches(word)) {
-      clearGuesses(req);
-      const token = crypto.randomBytes(32).toString("hex");
-      pruneSessions();
-      sessions.set(token, Date.now() + SESSION_MS);
-      res.writeHead(303, {
-        Location: "/memories",
-        "Set-Cookie": sessionCookie(req, token),
-        "Cache-Control": "no-store",
-      });
-      res.end();
-      return;
-    }
-    noteWrong(req);
-    if (locked(req)) {
-      res.writeHead(303, { Location: "/?wait=1", "Cache-Control": "no-store" });
-      res.end();
-      return;
-    }
-    const line = Math.floor(Math.random() * WRONG_LINES.length);
-    res.writeHead(303, { Location: `/?no=${line}`, "Cache-Control": "no-store" });
+    clearGuesses(req);
+    const token = crypto.randomBytes(32).toString("hex");
+    pruneSessions();
+    sessions.set(token, Date.now() + SESSION_MS);
+    res.writeHead(303, {
+      Location: "/memories",
+      "Set-Cookie": sessionCookie(req, token),
+      "Cache-Control": "no-store",
+    });
     res.end();
     return;
   }
