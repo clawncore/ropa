@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe8">
+  <link rel="icon" href="/favicon.ico">
+  <title>Three years, Ropa</title>
+  <meta name="description" content="A friendship anniversary for three years with Ropa. 25 December is the friendship anniversary.">
+  <meta property="og:title" content="Three years, Ropa">
+  <meta property="og:description" content="A friendship anniversary for three years with Ropa. 25 December is the friendship anniversary.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main id="app">
+    <section class="days-wrap memories-card" aria-label="1096 days of friendship">
+      <div class="envelope" aria-hidden="true"></div>
+      <article class="days-card">
+        <svg class="friendship-heart" viewBox="0 0 32 30" aria-hidden="true">
+          <path d="M16 26c-5.2-4.4-11-8.6-11-14.2C5 8.2 7.4 6 10.4 6c2 0 3.6 1 4.6 2.6C16 7 17.6 6 19.6 6 22.6 6 25 8.2 25 11.8 25 17.4 19.2 21.6 16 26z" fill="none" stroke="#8a5a4a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <p class="days-number">1096</p>
+        <p class="days-word">DAYS</p>
+        <p class="days-talk">OF ME<br>TALKING<br>AND YOU<br>PRETENDING<br>TO LISTEN.</p>
+        <p class="days-happy">HAPPY 3rd <span>ANNIVERSARY</span> <i aria-hidden="true">♥</i></p>
+      </article>
+    </section>
+
+    <section class="hero" id="hero">
+      <p class="eyebrow">A friendship anniversary</p>
+      <h1>Three years,<br>Ropa</h1>
+      <p class="lede">25 December is the friendship anniversary. Scroll, and the photographs come in along the year, with the calls themselves.</p>
+      <div class="scroll-cue" id="scrollCue">
+        <span class="hand" aria-hidden="true">
+          <svg viewBox="0 0 64 84" width="56" height="74" focusable="false">
+            <path d="M28 8c0-3 2-5 5-5s5 2 5 5v28l6-8c2-3 6-3 8 0 2 2 2 5 0 8L42 52c-3 4-6 6-11 6h-4c-6 0-10-3-12-8L8 36c-2-3-1-7 2-8 2-1 5 0 6 2l6 8V20c0-3 2-5 5-5s5 2 5 5v16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 70v8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M26 74l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <p>Scroll down with your finger</p>
+      </div>
+    </section>
+
+    <section class="timeline" id="timeline" aria-label="Memories in order"></section>
+
+    <section class="panel" id="prayer">
+      <p class="kicker">A prayer</p>
+      <h2>For this friendship</h2>
+      <p>Lord, thank You for these three years of friendship. We argue sometimes. Give us strength to continue, patience when we are sharp, and a soft heart when we need to say sorry. Keep this friendship clean, kind, and steady. In the name of the Lord Jesus Christ. Amen.</p>
+      <blockquote>
+        <p>“Be ye kind one to another, tenderhearted, forgiving one another.”</p>
+        <cite>Ephesians 4:32</cite>
+      </blockquote>
+    </section>
+
+    <section class="panel close" id="close">
+      <p class="kicker">With gratitude</p>
+      <h2>25 December</h2>
+      <p>Three years of friendship, remembered on 25 December.</p>
+      <blockquote>
+        <p>“In every thing give thanks.”</p>
+        <cite>1 Thessalonians 5:18</cite>
+      </blockquote>
+      <blockquote>
+        <p>“I don’t have words to express to you… how I appreciate every one of them.”</p>
+        <cite>William Branham, God’s Wrapped Gift, 60-1225</cite>
+      </blockquote>
+      <blockquote>
+        <p>“Holy and gracious God, who gave us the greatest gift that this world has ever known of—the Lord Jesus Christ.”</p>
+        <cite>William Branham, God’s Wrapped Gift, 60-1225</cite>
+      </blockquote>
+      <p class="blessing">May the Lord keep this friendship steady, kind, and thankful.</p>
+    </section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+    <button class="close-x" id="lightboxClose" type="button" aria-label="Close photograph">×</button>
+    <img id="lightboxImg" alt="">
+  </div>
+
+  <audio id="memorySong" src="/media/song" loop preload="none" playsinline></audio>
+  <script src="/gallery.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

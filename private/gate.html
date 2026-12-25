@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="/favicon.ico">
+  <title>Three years, Ropa</title>
+  <meta name="description" content="A friendship anniversary for Ropa. 25 December is the friendship anniversary.">
+  <meta property="og:title" content="Three years, Ropa">
+  <meta property="og:description" content="A friendship anniversary for Ropa. 25 December is the friendship anniversary.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="gate-page">
+  <main id="app" class="front">
+    <section class="opening" aria-label="Three years anniversary">
+      <div class="starfield" aria-hidden="true"></div>
+      <img class="gold-mark" src="/opening-gold.png" alt="3 Years Anniversary">
+    </section>
+
+    <section class="hero gate-card">
+      <h1>Three years,<br>Ropa</h1>
+      <p class="lede">25 December is the friendship anniversary. This page is kept for you, and it opens with the word.</p>
+      <form class="gate" method="post" action="/enter" autocomplete="off">
+        <label for="word">Enter the word</label>
+        <input id="word" name="word" maxlength="24" inputmode="text" placeholder="Your word" aria-label="Enter the word" required>
+        <button class="primary" type="submit">Open</button>
+      </form>
+      <p class="feedback" id="gateFeedback" role="status">WRONG</p>
+    </section>
+
+    <section class="days-wrap" aria-label="1096 days of friendship">
+      <div class="envelope" aria-hidden="true"></div>
+      <article class="days-card">
+        <svg class="friendship-heart" viewBox="0 0 32 30" aria-hidden="true">
+          <path d="M16 26c-5.2-4.4-11-8.6-11-14.2C5 8.2 7.4 6 10.4 6c2 0 3.6 1 4.6 2.6C16 7 17.6 6 19.6 6 22.6 6 25 8.2 25 11.8 25 17.4 19.2 21.6 16 26z" fill="none" stroke="#8a5a4a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <p class="days-number">1096</p>
+        <p class="days-word">DAYS</p>
+        <p class="days-talk">OF ME<br>TALKING<br>AND YOU<br>PRETENDING<br>TO LISTEN.</p>
+        <p class="days-happy">HAPPY 3rd <span>ANNIVERSARY</span> <i aria-hidden="true">♥</i></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
