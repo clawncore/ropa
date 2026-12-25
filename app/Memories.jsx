@@ -71,6 +71,47 @@ export default function Memories() {
     const nodes = document.querySelectorAll(".hero, .panel, .days-wrap, .month-mark");
     nodes.forEach((node) => node.classList.add("is-in"));
     const celebrationTimer = window.setTimeout(() => setShowCelebration(false), 4200);
+    const song = songRef.current;
+    const songPositionKey = "ropa_song_position";
+    let restorePosition = 0;
+    try {
+      restorePosition = Number(window.localStorage.getItem(songPositionKey) || 0);
+    } catch {}
+
+    if (song && Number.isFinite(restorePosition) && restorePosition > 0) {
+      const restoreTime = () => {
+        if (Number.isFinite(song.duration) && restorePosition < song.duration) {
+          song.currentTime = restorePosition;
+        }
+      };
+      if (song.readyState >= 1) restoreTime();
+      else song.addEventListener("loadedmetadata", restoreTime, { once: true });
+    }
+
+    const saveSongPosition = () => {
+      if (!song) return;
+      try {
+        window.localStorage.setItem(songPositionKey, String(song.currentTime || 0));
+      } catch {}
+    };
+    const savePositionTimer = window.setInterval(saveSongPosition, 1000);
+    window.addEventListener("pagehide", saveSongPosition);
+    document.addEventListener("visibilitychange", saveSongPosition);
+
+    const playSong = (allowSound = false) => {
+      if (!song) return;
+      if (allowSound) song.muted = false;
+      else song.muted = true;
+      song.volume = 0.22;
+      song.play().then(() => {
+        if (allowSound) song.muted = false;
+      }).catch(() => {});
+    };
+
+    // Muted playback lets browsers resume the track on reload. If policy allows,
+    // this immediately retries with sound; the first interaction guarantees unmute.
+    playSong(false);
+    playSong(true);
 
     const updateScrollObjects = () => {
       const viewportCenter = window.innerHeight * 0.5;
@@ -91,10 +132,8 @@ export default function Memories() {
     window.addEventListener("resize", updateScrollObjects);
 
     const startSong = () => {
-      const song = songRef.current;
       if (!song) return;
-      song.volume = 0.22;
-      song.play().catch(() => {});
+      playSong(true);
       document.removeEventListener("pointerdown", startSong);
       document.removeEventListener("keydown", startSong);
     };
@@ -106,6 +145,10 @@ export default function Memories() {
       document.removeEventListener("pointerdown", startSong);
       document.removeEventListener("keydown", startSong);
       window.clearTimeout(celebrationTimer);
+      window.clearInterval(savePositionTimer);
+      window.removeEventListener("pagehide", saveSongPosition);
+      document.removeEventListener("visibilitychange", saveSongPosition);
+      saveSongPosition();
       window.removeEventListener("scroll", updateScrollObjects);
       window.removeEventListener("resize", updateScrollObjects);
     };
